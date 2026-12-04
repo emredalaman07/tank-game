@@ -1,36 +1,62 @@
-# Tank Game (JavaFX)
+# Tank Arena (JavaFX)
 
-2D top-down arcade tank game built in Java with JavaFX (`Canvas` and `AnimationTimer`) on an `800x600` tile-based arena.
+2D top-down arcade tank game written in Java 21 with JavaFX (`Canvas` and `AnimationTimer`), structured around an object-oriented domain model separated from rendering and input handling.
 
 ## Gameplay
 
-- You start at the bottom of the map with **3 lives**.
-- **8 enemy tanks** patrol the arena, changing direction periodically and firing at randomized intervals.
-- Destroying an enemy tank awards **+10 points** (tracked alongside session **High Score**) and respawns a new enemy at one of the upper spawn points.
-- Tile walls (`16x16`) block both tank movement and bullets, triggering impact explosions, while tank collisions and hits trigger full tank explosions.
-- Losing all 3 lives displays your final score on the Game Over screen before automatically resetting the match.
+- Survive progressively harder waves across three rotating arena layouts (**Crossroads**, **Iron River**, **Urban Maze**).
+- Four enemy tank classes with distinct stats and AI behaviors:
+  - **Scout** (`1 HP`, fast patrol, `+100 pts`)
+  - **Soldier** (`1 HP`, balanced patrol, `+150 pts`)
+  - **Sniper** (`2 HP`, high-velocity shells, alignment hunter AI, `+250 pts`)
+  - **Heavy** (`3 HP`, armored hunter AI, `2-damage` shells, `+400 pts`)
+- Mixed arena terrain:
+  - **Brick walls** crack and break after taking hits.
+  - **Steel blocks** stop standard shells and tank movement.
+  - **Water** blocks tanks while allowing shells to cross.
+  - **Bushes** render above tanks and shells as visual cover.
+- Defeated enemies can drop temporary power-ups (**Shield**, **Rapid Fire**, **Overdrive Speed**, **Extra Life**, **Bomb**).
+- Opposing shells cancel out mid-air; clearing a wave awards bonus points (`wave * 200`) and persists your best score locally.
+
+## Project Structure
+
+```text
+src/
+├── main/
+│   ├── java/com/emredalaman/tankgame/
+│   │   ├── TankGameApp.java      # JavaFX entry point and game loop
+│   │   ├── core/                 # GameWorld, Bounds, Direction, HighScoreStore
+│   │   ├── entity/               # GameObject, Damageable, Tank, PlayerTank, EnemyTank, Bullet, WallTile, PowerUp
+│   │   ├── ai/                   # AIStrategy, PatrolAIStrategy, HunterAIStrategy
+│   │   ├── level/                # LevelFactory, EnemyFactory, LevelData
+│   │   ├── state/                # GameState screens (Menu, Playing, Paused, StageClear, GameOver)
+│   │   └── view/                 # GameRenderer, SpriteSet, SoundEffects
+│   └── resources/assets/         # Tank, wall, bullet, and explosion sprites
+└── test/
+    └── java/com/emredalaman/tankgame/
+        └── GameWorldTest.java    # JUnit 5 gameplay and AI unit tests
+```
 
 ## Controls
 
 | Key | Action |
 |---|---|
-| `Arrow Keys` | Move tank (`UP`, `DOWN`, `LEFT`, `RIGHT`) |
-| `X` | Fire (`600 ms` reload cooldown) |
+| `WASD` or `Arrow Keys` | Move tank (`UP`, `DOWN`, `LEFT`, `RIGHT`) |
+| `SPACE` or `X` | Fire |
+| `ENTER` / `SPACE` | Start from menu / advance screen |
 | `P` | Pause / Resume |
-| `R` | Reset current game |
-| `ESC` | Exit game |
+| `R` | Restart run |
+| `M` | Mute / Unmute 8-bit sound effects |
+| `ESC` | Pause or return to menu |
 
-## Running the Project
+## Build and Run
 
-Requires **JDK 21** (or 17+). Sprite assets are included under `TankGame/assets/`.
+Requires **JDK 21** and **Maven 3.9+**.
 
-### Option 1: Maven (Recommended)
 ```bash
+# Run unit tests
+mvn test
+
+# Launch the game
 mvn javafx:run
-```
-
-### Option 2: Direct `javac` / `java` with JavaFX SDK
-```bash
-javac --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls TankGame/Main.java
-java --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls -cp TankGame Main
 ```
