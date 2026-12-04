@@ -24,7 +24,8 @@
 src/
 ├── main/
 │   ├── java/com/emredalaman/tankgame/
-│   │   ├── TankGameApp.java      # JavaFX entry point and game loop
+│   │   ├── Main.java             # Launcher entry point (IDE Run compatible)
+│   │   ├── TankGameApp.java      # JavaFX stage and game loop
 │   │   ├── core/                 # GameWorld, Bounds, Direction, HighScoreStore
 │   │   ├── entity/               # GameObject, Damageable, Tank, PlayerTank, EnemyTank, Bullet, WallTile, PowerUp
 │   │   ├── ai/                   # AIStrategy, PatrolAIStrategy, HunterAIStrategy

@@ -86,8 +86,4 @@ public class TankGameApp extends Application {
             soundEffects.shutdown();
         }
     }
-
-    public static void main(String[] args) {
-        launch(args);
-    }
 }
